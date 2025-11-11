@@ -21,4 +21,7 @@ def metropolis_hastings(n_samples=5000, proposal_std=1.0, seed=42):
 
 if __name__ == "__main__":
     s = metropolis_hastings()
-    print(f"Mean = {np.mean(s):.3f}, Std = {np.std(s):.3f}")
+    burnin = 1000
+    s_eff = s[burnin:]  # discard first 1000 samples
+    print(f"After burn-in ({burnin} samples):")
+    print(f"Mean = {np.mean(s_eff):.3f}, Std = {np.std(s_eff):.3f}")
