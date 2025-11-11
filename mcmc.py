@@ -25,3 +25,4 @@ if __name__ == "__main__":
     s_eff = s[burnin:]  # discard first 1000 samples
     print(f"After burn-in ({burnin} samples):")
     print(f"Mean = {np.mean(s_eff):.3f}, Std = {np.std(s_eff):.3f}")
+    print("Metropolis–Hastings run complete!")
